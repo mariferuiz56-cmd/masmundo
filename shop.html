@@ -278,9 +278,38 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
     footer.credit{flex-direction:column;align-items:center;text-align:center;padding:14px 18px}
   }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+  /* ---------- loader (same as the homepage) ---------- */
+  .env-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#fff;
+             transition:opacity .7s ease, visibility 0s linear .7s}
+  .env-intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+  body.intro-on{overflow:hidden}
+  .env-intro img{width:min(120px,25vw);height:auto;display:block;animation:loadin .6s ease both;transition:opacity .5s ease}
+  .env-intro.out img{opacity:0}
+  @keyframes loadin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="env-intro" id="env-intro" aria-hidden="true"><img src="assets/logo-anim.webp" alt=""></div>
+<script>
+(() => {
+  const ov = document.getElementById('env-intro');
+  let seen = false; try { seen = sessionStorage.getItem('mm-env-shop') === '1'; } catch(e){}
+  if (seen){ ov.remove(); return; }
+  document.body.classList.add('intro-on');
+  let done = false;
+  const finish = () => { if (done) return; done = true;
+    try { sessionStorage.setItem('mm-env-shop','1'); } catch(e){}
+    ov.classList.add('out');
+    setTimeout(() => { ov.classList.add('gone'); document.body.classList.remove('intro-on'); }, 600);
+    setTimeout(() => ov.remove(), 1500);
+  };
+  const t0 = performance.now();
+  const go = () => setTimeout(finish, Math.max(0, 2000 - (performance.now() - t0)));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  setTimeout(finish, 6000);
+  ov.addEventListener('click', finish);
+})();
+</script>
 <div class="notice">Every piece is imagined by Marifer Ruiz · Nothing here is for sale, you pay in compliments</div>
 <header class="top">
   <a class="home" href="/" aria-label="Back to masmundo"><span class="arr">&larr;</span><span class="logo" aria-hidden="true"></span></a>
