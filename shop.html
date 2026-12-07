@@ -498,6 +498,8 @@ const saveBag = () => { store.set(bag); renderBagCount(); };
 const bagCount = () => bag.reduce((n, l) => n + l.qty, 0);
 const bagTotal = () => bag.reduce((n, l) => n + bySlug(l.slug).cost * l.qty, 0);
 const complimentsDue = () => Math.max(1, bagTotal());
+/* Shows each step of the pretend shop as its own page in Vercel Analytics (no personal data is sent). */
+const track = path => { try { window.va && window.va('pageview', { route: path, path }); } catch(e){} };
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
 
 /* ---------- listing ---------- */
@@ -572,7 +574,7 @@ function renderProduct(p){
     if (!size){ $('hint').textContent = 'Choose a size first.'; const a = $('add'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); return; }
     const l = bag.find(x => x.slug === p.slug && x.size === size);
     l ? l.qty++ : bag.push({ slug:p.slug, size, qty:1 });
-    saveBag(); openBag(); toast(`${p.name} (${size}) added to your bag`);
+    saveBag(); openBag(); toast(`${p.name} (${size}) added to your bag`); track('/shop/added-to-bag');
   };
   $('view').querySelector('[data-cat]').onclick = e => { filter = p.cat; };
   const zoom = im => { if (innerWidth > 860){ $('lbimg').src = im.src; $('lbimg').alt = im.alt; $('lb').classList.add('open'); } };
@@ -627,7 +629,7 @@ function summaryHTML(){
     <div class="row tot"><span>Total</span><span>${complimentsDue()} compliment${complimentsDue() > 1 ? 's' : ''}</span></div>
     <p class="note">Every piece is priced in abundance. No cards, no money, no real shipping. Just good energy.</p></aside>`;
 }
-function openCheckout(){ if (!bag.length) return; ck.picked = []; $('co').classList.add('open'); document.body.style.overflow = 'hidden'; stepDelivery(); }
+function openCheckout(){ if (!bag.length) return; track('/shop/checkout'); ck.picked = []; $('co').classList.add('open'); document.body.style.overflow = 'hidden'; stepDelivery(); }
 function closeCheckout(){ $('co').classList.remove('open'); document.body.style.overflow = ''; }
 $('coexit').onclick = e => { e.preventDefault(); closeCheckout(); };
 function stepDelivery(){
@@ -674,8 +676,10 @@ function stepPay(){
   $('addc').onclick = addOwn; $('ownc').onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); addOwn(); } };
   $('backd').onclick = stepDelivery;
   $('pay').onclick = confirmOrder;
+  track('/shop/pay-in-compliments');
 }
 function confirmOrder(){
+  track('/shop/thank-you');
   const lines = bag.map(l => ({ ...l, p: bySlug(l.slug) }));
   const order = 'MM-' + Math.floor(1000 + Math.random() * 9000);
   const paid = ck.picked.slice();
@@ -708,6 +712,7 @@ function route(){
   const m = location.hash.match(/^#\/p\/([\w-]+)/);
   const p = m && bySlug(m[1]);
   p ? renderProduct(p) : renderList();
+  if (p) track('/shop/' + p.slug);
   document.body.classList.toggle('on-list', !p);
   scrollTo(0, 0);
 }
