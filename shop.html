@@ -492,7 +492,7 @@ function renderList(){
   document.title = 'The Abundance Collection | masmundo';
   const list = PRODUCTS.filter(p => filter === 'All' || p.cat === filter);
   $('view').innerHTML = `<figure class="banner">
-      <img onload="queue()" src="${IMG}banner-abundance.webp" srcset="${IMG}banner-abundance-sm.webp 1200w, ${IMG}banner-abundance.webp 2400w" sizes="100vw" alt="Four models in the Abundance Collection standing among cacti in the desert at golden hour">
+      <img onload="queue()" src="${IMG}banner-abundance-2.webp" srcset="${IMG}banner-abundance-2-sm.webp 1200w, ${IMG}banner-abundance-2.webp 2400w" sizes="100vw" alt="Four models in the Abundance Collection standing among cacti in the desert at golden hour">
       <figcaption class="cap"><p class="eyebrow">Concept store · Collection 01</p><h1>The Abundance Collection</h1><p class="scribble">nothing here is real ♥</p></figcaption></figure>
     <div class="wrap">
     <div class="bar"><div class="chips">${CATS.map(c => `<button class="chip${c === filter ? ' on' : ''}" data-c="${esc(c)}" type="button">${esc(c)}</button>`).join('')}</div>
