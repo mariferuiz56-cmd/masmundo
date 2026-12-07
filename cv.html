@@ -95,7 +95,7 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
   .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;visibility:hidden}
   .route .seg{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:0 13;opacity:0;transition:opacity .35s, stroke .35s}
   .route .seg.past{opacity:1;stroke:#fff}
-  .route .seg.past.shadow{stroke:#231419;stroke-width:8;opacity:.0}
+  .route .seg.past.shadow{stroke:#111111;stroke-width:8;opacity:.0}
   .route .seg.now{opacity:1;stroke:var(--ink);stroke-width:6}
   .route .halo{fill:none;stroke:#111111;stroke-width:10;stroke-linecap:round;stroke-dasharray:0 13;opacity:0;transition:opacity .35s}
   .route .halo.on{opacity:.9}
@@ -123,9 +123,9 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
          transition:transform .45s cubic-bezier(.3,.8,.2,1)}
   .stamp.pop{animation:stamp .45s cubic-bezier(.2,1.4,.4,1)}
   @keyframes stamp{from{transform:rotate(calc(var(--st,7deg) * 2.5)) scale(1.35);opacity:0}to{transform:rotate(var(--st,7deg)) scale(1);opacity:1}}
-  .stamp .in{border:1.5px solid #231419;padding:3px 3px 2px}
+  .stamp .in{border:1.5px solid #111111;padding:3px 3px 2px}
   .stamp svg{display:block;width:100%;height:auto}
-  .stamp b{display:block;font:700 7px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#231419;text-align:center;padding:3px 0 1px;white-space:nowrap;overflow:hidden}
+  .stamp b{display:block;font:700 7px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#111111;text-align:center;padding:3px 0 1px;white-space:nowrap;overflow:hidden}
   .card .when{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
   .card h2{margin:4px 0 0;font-size:20px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
   .card .role{margin:8px 0 0;padding-top:8px;border-top:1.5px solid var(--ink);font-size:13px;font-weight:600}
@@ -153,6 +153,7 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
                            transform:translateY(-2px) rotate(45deg);transition:transform .25s}
   .certs[open] summary h3::after{transform:translateY(2px) rotate(-135deg)}
   .certs summary:hover h3{color:var(--ink-soft)}
+  svg.flag{filter:grayscale(1) contrast(1.1)}
   .certs .cnt{font-size:10px;background:var(--ink);color:#fff;border-radius:999px;padding:1px 6px;letter-spacing:0}
   .certs[open] ul{animation:drop .3s ease}
   @keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -237,7 +238,7 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
         </div>
         <div class="pc-r" aria-hidden="true">
           <div class="stamp" id="c-stamp"></div>
-          <div class="post"><div class="ring" id="c-post"></div><svg viewBox="0 0 34 26" fill="none" stroke="#231419" stroke-width="1.6" stroke-linecap="round"><path d="M1 5q4-3 8 0t8 0 8 0 8 0"/><path d="M1 13q4-3 8 0t8 0 8 0 8 0"/><path d="M1 21q4-3 8 0t8 0 8 0 8 0"/></svg></div>
+          <div class="post"><div class="ring" id="c-post"></div><svg viewBox="0 0 34 26" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round"><path d="M1 5q4-3 8 0t8 0 8 0 8 0"/><path d="M1 13q4-3 8 0t8 0 8 0 8 0"/><path d="M1 21q4-3 8 0t8 0 8 0 8 0"/></svg></div>
           <div class="addr"><span></span><span></span><span></span></div>
         </div>
       </div>
@@ -332,7 +333,7 @@ const STOPS = [
   const dots = STOPS.map((s, i) => { const b = document.createElement('button'); b.className = 'dot'; b.type = 'button';
     b.style.left = tx(s.at) + '%'; b.setAttribute('aria-label', `${s.when}: ${s.place}`); b.tabIndex = -1;
     b.addEventListener('click', () => set(i));
-    if (i === 0){ b.classList.add('home'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.8 11.2h3V21.5h5.4v-6h3.6v6h5.4V11.2h3Z" fill="currentColor" stroke="#231419" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.6 4.2h2.6v4.4" fill="none" stroke="#231419" stroke-width="1.6"/></svg>'; }
+    if (i === 0){ b.classList.add('home'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.8 11.2h3V21.5h5.4v-6h3.6v6h5.4V11.2h3Z" fill="currentColor" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.6 4.2h2.6v4.4" fill="none" stroke="#111111" stroke-width="1.6"/></svg>'; }
     tl.appendChild(b); return b; });
   const lbls = STOPS.map(s => { const el = document.createElement('div'); el.className = 'lbl';
     el.style.left = Math.min(92, Math.max(8, tx(s.at))) + '%'; el.textContent = s.place.split(' · ')[0].split(',')[0]; tl.appendChild(el); return el; });
@@ -383,30 +384,30 @@ const STOPS = [
 
   // woodcut stamps (same black-and-white carved style as the logo)
   const RAYS = (cx, cy, r1, r2, n, a0=0, a1=360) => { let o=''; for (let k=0;k<n;k++){ const a=(a0+(a1-a0)*k/(n-1))*Math.PI/180;
-    o+=`<path d="M${(cx+Math.cos(a)*r1).toFixed(1)} ${(cy+Math.sin(a)*r1).toFixed(1)}L${(cx+Math.cos(a)*r2).toFixed(1)} ${(cy+Math.sin(a)*r2).toFixed(1)}"/>`; } return `<g stroke="#231419" stroke-width="1.6" stroke-linecap="round">${o}</g>`; };
-  const WATER = y => `<g fill="none" stroke="#231419" stroke-width="1.4" stroke-linecap="round"><path d="M6 ${y}q4-2 8 0t8 0 8 0"/><path d="M34 ${y}q4-2 8 0t8 0 8 0"/><path d="M14 ${y+4}q4-2 8 0t8 0 8 0 8 0"/></g>`;
+    o+=`<path d="M${(cx+Math.cos(a)*r1).toFixed(1)} ${(cy+Math.sin(a)*r1).toFixed(1)}L${(cx+Math.cos(a)*r2).toFixed(1)} ${(cy+Math.sin(a)*r2).toFixed(1)}"/>`; } return `<g stroke="#111111" stroke-width="1.6" stroke-linecap="round">${o}</g>`; };
+  const WATER = y => `<g fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round"><path d="M6 ${y}q4-2 8 0t8 0 8 0"/><path d="M34 ${y}q4-2 8 0t8 0 8 0"/><path d="M14 ${y+4}q4-2 8 0t8 0 8 0 8 0"/></g>`;
   const ICON = {
-    border: `${RAYS(32,22,9,14,11,180,360)}<circle cx="32" cy="22" r="6.5" fill="#231419"/>
-      <path d="M4 54 L19 30 L26 39 L38 21 L60 54Z" fill="#231419"/>
+    border: `${RAYS(32,22,9,14,11,180,360)}<circle cx="32" cy="22" r="6.5" fill="#111111"/>
+      <path d="M4 54 L19 30 L26 39 L38 21 L60 54Z" fill="#111111"/>
       <g fill="none" stroke="#fffdf8" stroke-width="1.3" stroke-linecap="round"><path d="M19 33 L15 44"/><path d="M38 25 L33 38 L36 47"/><path d="M42 31 L48 46"/><path d="M10 50 H54"/></g>`,
-    florence: `${RAYS(32,30,17,23,13,180,360)}<path d="M15 47 Q15 25 32 21 Q49 25 49 47Z" fill="#231419"/><rect x="29" y="12" width="6" height="9" fill="#231419"/><path d="M28 12 L32 6 L36 12Z" fill="#231419"/>
-      <rect x="11" y="47" width="42" height="7" fill="#231419"/><g fill="none" stroke="#fffdf8" stroke-width="1.3"><path d="M32 23 V47"/><path d="M24 26 Q20 35 20.5 47"/><path d="M40 26 Q44 35 43.5 47"/><path d="M13 50.5 H51"/></g>`,
-    monterrey: `${RAYS(32,18,6,10,9,200,340)}<circle cx="32" cy="18" r="4" fill="#231419"/><path d="M3 54 L14 36 L22 24 L28 33 L33 38 L40 21 L48 31 L61 54Z" fill="#231419"/>
+    florence: `${RAYS(32,30,17,23,13,180,360)}<path d="M15 47 Q15 25 32 21 Q49 25 49 47Z" fill="#111111"/><rect x="29" y="12" width="6" height="9" fill="#111111"/><path d="M28 12 L32 6 L36 12Z" fill="#111111"/>
+      <rect x="11" y="47" width="42" height="7" fill="#111111"/><g fill="none" stroke="#fffdf8" stroke-width="1.3"><path d="M32 23 V47"/><path d="M24 26 Q20 35 20.5 47"/><path d="M40 26 Q44 35 43.5 47"/><path d="M13 50.5 H51"/></g>`,
+    monterrey: `${RAYS(32,18,6,10,9,200,340)}<circle cx="32" cy="18" r="4" fill="#111111"/><path d="M3 54 L14 36 L22 24 L28 33 L33 38 L40 21 L48 31 L61 54Z" fill="#111111"/>
       <g fill="none" stroke="#fffdf8" stroke-width="1.3" stroke-linecap="round"><path d="M22 28 L17 42"/><path d="M40 25 L37 40"/><path d="M44 33 L51 47"/><path d="M8 50 H56"/></g>`,
-    barcelona: `<g fill="#231419"><path d="M14 54 V30 Q16 18 18 30 V54Z"/><path d="M24 54 V22 Q26.5 6 29 22 V54Z"/><path d="M35 54 V22 Q37.5 6 40 22 V54Z"/><path d="M46 54 V30 Q48 18 50 30 V54Z"/>
+    barcelona: `<g fill="#111111"><path d="M14 54 V30 Q16 18 18 30 V54Z"/><path d="M24 54 V22 Q26.5 6 29 22 V54Z"/><path d="M35 54 V22 Q37.5 6 40 22 V54Z"/><path d="M46 54 V30 Q48 18 50 30 V54Z"/>
       <circle cx="16" cy="18" r="2"/><circle cx="26.5" cy="7" r="2.2"/><circle cx="37.5" cy="7" r="2.2"/><circle cx="48" cy="18" r="2"/><rect x="10" y="44" width="44" height="10"/></g>
       <g fill="none" stroke="#fffdf8" stroke-width="1.2"><path d="M26.5 26 V40"/><path d="M37.5 26 V40"/><path d="M12 48 H52"/><path d="M29 54 Q32 47 35 54"/></g>`,
-    sandiego: `${RAYS(46,18,6,10,9,0,360)}<circle cx="46" cy="18" r="4" fill="#231419"/><path d="M27 50 Q25 34 30 20 L32.5 20.5 Q28 35 30.5 50Z" fill="#231419"/>
-      <g fill="#231419"><path d="M31 20 Q20 14 10 22 Q20 18 31 21Z"/><path d="M31 20 Q24 8 14 8 Q24 12 30.5 21Z"/><path d="M31 20 Q36 8 46 9 Q37 13 32 21Z"/><path d="M31 20 Q42 18 49 27 Q40 21 31.5 21.5Z"/></g>
-      <path d="M4 50 H60 V56 H4Z" fill="#231419"/>${WATER(46)}`,
-    london: `<g fill="#231419"><rect x="25" y="20" width="14" height="34"/><path d="M24 20 L32 4 L40 20Z"/><rect x="21" y="50" width="22" height="4"/></g>
-      <circle cx="32" cy="28" r="4.6" fill="#fffdf8"/><path d="M32 28 V25 M32 28 L34.3 29.3" stroke="#231419" stroke-width="1.2" stroke-linecap="round"/>
+    sandiego: `${RAYS(46,18,6,10,9,0,360)}<circle cx="46" cy="18" r="4" fill="#111111"/><path d="M27 50 Q25 34 30 20 L32.5 20.5 Q28 35 30.5 50Z" fill="#111111"/>
+      <g fill="#111111"><path d="M31 20 Q20 14 10 22 Q20 18 31 21Z"/><path d="M31 20 Q24 8 14 8 Q24 12 30.5 21Z"/><path d="M31 20 Q36 8 46 9 Q37 13 32 21Z"/><path d="M31 20 Q42 18 49 27 Q40 21 31.5 21.5Z"/></g>
+      <path d="M4 50 H60 V56 H4Z" fill="#111111"/>${WATER(46)}`,
+    london: `<g fill="#111111"><rect x="25" y="20" width="14" height="34"/><path d="M24 20 L32 4 L40 20Z"/><rect x="21" y="50" width="22" height="4"/></g>
+      <circle cx="32" cy="28" r="4.6" fill="#fffdf8"/><path d="M32 28 V25 M32 28 L34.3 29.3" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
       <g fill="none" stroke="#fffdf8" stroke-width="1.2"><path d="M28 36 V48"/><path d="M32 36 V48"/><path d="M36 36 V48"/><path d="M27 34 H37"/></g>${RAYS(32,28,0,0,1)}
-      <g fill="none" stroke="#231419" stroke-width="1.4" stroke-linecap="round"><path d="M6 46 q4-2 8 0"/><path d="M46 44 q4-2 8 0"/><path d="M8 52 q4-2 8 0"/><path d="M48 51 q4-2 8 0"/></g>`,
-    mexico: `${RAYS(32,20,7,12,11,180,360)}<circle cx="32" cy="20" r="5" fill="#231419"/>
-      <g fill="#231419"><path d="M32 54 L30 26 L32 18 L34 26Z"/><path d="M31 54 L18 30 L15 22 L22 30Z"/><path d="M33 54 L46 30 L49 22 L42 30Z"/><path d="M30 54 L10 40 L5 36 L14 38Z"/><path d="M34 54 L54 40 L59 36 L50 38Z"/></g>
-      <g fill="none" stroke="#fffdf8" stroke-width="1" stroke-linecap="round"><path d="M32 50 V28"/><path d="M28 50 L20 34"/><path d="M36 50 L44 34"/></g><rect x="6" y="54" width="52" height="3" fill="#231419"/>`,
-    austin: `${RAYS(32,22,15,21,13,180,360)}<g fill="#231419"><path d="M18 40 Q18 22 32 20 Q46 22 46 40Z"/><rect x="30.5" y="11" width="3" height="9"/><path d="M32 6 L33.4 9.6 L37 9.7 L34.2 12 L35.2 15.6 L32 13.5 L28.8 15.6 L29.8 12 L27 9.7 L30.6 9.6Z"/>
+      <g fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round"><path d="M6 46 q4-2 8 0"/><path d="M46 44 q4-2 8 0"/><path d="M8 52 q4-2 8 0"/><path d="M48 51 q4-2 8 0"/></g>`,
+    mexico: `${RAYS(32,20,7,12,11,180,360)}<circle cx="32" cy="20" r="5" fill="#111111"/>
+      <g fill="#111111"><path d="M32 54 L30 26 L32 18 L34 26Z"/><path d="M31 54 L18 30 L15 22 L22 30Z"/><path d="M33 54 L46 30 L49 22 L42 30Z"/><path d="M30 54 L10 40 L5 36 L14 38Z"/><path d="M34 54 L54 40 L59 36 L50 38Z"/></g>
+      <g fill="none" stroke="#fffdf8" stroke-width="1" stroke-linecap="round"><path d="M32 50 V28"/><path d="M28 50 L20 34"/><path d="M36 50 L44 34"/></g><rect x="6" y="54" width="52" height="3" fill="#111111"/>`,
+    austin: `${RAYS(32,22,15,21,13,180,360)}<g fill="#111111"><path d="M18 40 Q18 22 32 20 Q46 22 46 40Z"/><rect x="30.5" y="11" width="3" height="9"/><path d="M32 6 L33.4 9.6 L37 9.7 L34.2 12 L35.2 15.6 L32 13.5 L28.8 15.6 L29.8 12 L27 9.7 L30.6 9.6Z"/>
       <rect x="10" y="40" width="44" height="14"/></g><g fill="none" stroke="#fffdf8" stroke-width="1.2"><path d="M15 43 V52 M20 43 V52 M25 43 V52 M30 43 V52 M34 43 V52 M39 43 V52 M44 43 V52 M49 43 V52"/><path d="M25 24 Q22 31 22 40 M39 24 Q42 31 42 40 M32 22 V40"/></g>`,
   };
   const STAMP = ['border','florence','monterrey','barcelona','sandiego','london','mexico','austin'];
