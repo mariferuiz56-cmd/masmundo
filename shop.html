@@ -318,9 +318,9 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
    ========================================================= */
 const IMG = 'work/shop/';
 const PRODUCTS = [
-  { slug:'checker-coat', name:'The Checker Coat', cat:'Outerwear', price:2850, tag:'New',
+  { slug:'checker-coat', name:'The Checker Coat', cat:'Outerwear', cost:3, tag:'New',
     color:'Cherry Leather / Turquoise', swatches:['#C8241E','#2BB5A7'],
-    images:['checker-coat-front','checker-coat-back','checker-coat-lifestyle','checker-coat-detail','checker-coat-cuff'],
+    images:['checker-coat-front','checker-coat-back','checker-coat-detail','checker-coat-cuff','checker-coat-lifestyle'],
     desc:'A long cherry-red leather coat traced with hand-knotted turquoise rope and wire-wrapped turquoise stones, inspired by Southwestern jewelry and the yellow cabs of downtown New York. Cut generously, so it moves when you hail a ride.',
     details:['Imagined cherry calf leather with a soft crinkle finish','Hand-knotted turquoise rope trim set with wire-wrapped turquoise stones','Trim traces the placket, waist, sleeves and a sculptural knot motif across the back','Point collar, tie closure at the neck','Midi length, A-line skirt'],
     fit:'Relaxed through the body. Model is 5’10” and wears size S.',
@@ -332,12 +332,11 @@ const COMPLIMENTS = [
   'Your taste is impeccable.','You make Mondays feel like Fridays.','Your laugh is contagious.','You’d look incredible in this.',
   'You have main-character energy.','Your playlist is always perfect.','You give the best advice.','You make everything look easy.'
 ];
-const PER_COMPLIMENT = 1000; // one compliment for every $1,000
 
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = n => '$' + n.toLocaleString('en-US');
+const fmt = n => `${n} compliment${n === 1 ? '' : 's'}`;
 const src = f => IMG + f + '.webp';
 const bySlug = s => PRODUCTS.find(p => p.slug === s);
 const store = { get(){ try { return JSON.parse(localStorage.getItem('mm-bag') || '[]'); } catch(e){ return []; } },
@@ -345,8 +344,8 @@ const store = { get(){ try { return JSON.parse(localStorage.getItem('mm-bag') ||
 let bag = store.get().filter(l => bySlug(l.slug));
 const saveBag = () => { store.set(bag); renderBagCount(); };
 const bagCount = () => bag.reduce((n, l) => n + l.qty, 0);
-const bagTotal = () => bag.reduce((n, l) => n + bySlug(l.slug).price * l.qty, 0);
-const complimentsDue = () => Math.max(1, Math.ceil(bagTotal() / PER_COMPLIMENT));
+const bagTotal = () => bag.reduce((n, l) => n + bySlug(l.slug).cost * l.qty, 0);
+const complimentsDue = () => Math.max(1, bagTotal());
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
 
 /* ---------- listing ---------- */
@@ -358,7 +357,7 @@ function cardHTML(p){
       <img class="a${b ? ' has-b' : ''}" src="${src(p.images[0])}" alt="${esc(p.name)}" loading="lazy">
       ${b ? `<img class="b" src="${src(b)}" alt="" loading="lazy">` : ''}
       <span class="quick">View piece</span></div>
-    <div class="meta"><span class="name">${esc(p.name)}</span><span class="price">${money(p.price)}</span></div>
+    <div class="meta"><span class="name">${esc(p.name)}</span><span class="price">${fmt(p.cost)}</span></div>
     <div class="sw">${p.swatches.map(c => `<i class="dot" style="background:${c}"></i>`).join('')}</div></a>`;
 }
 function renderList(){
@@ -390,12 +389,12 @@ function renderProduct(p){
       <div class="info">
         <p class="cat">${esc(p.cat)}</p>
         <h1>${esc(p.name)}</h1>
-        <p class="pr">${money(p.price)}</p>
-        <span class="concept">Concept piece · paid in compliments</span>
+        <p class="pr">${fmt(p.cost)}</p>
+        <span class="concept">Concept piece · priced in abundance</span>
         <div class="opt"><div class="lab">Color <span>${esc(p.color)}</span></div>
           <div class="colors">${p.swatches.slice(0,1).map(c => `<i class="dot" style="background:${c}" title="${esc(p.color)}"></i>`).join('')}</div></div>
         <div class="opt"><div class="lab">Size <span id="szlab">Select a size</span></div>
-          <div class="sizes" id="sizes">${SIZES.map(s => `<button class="sz${s === 'XS' && p.price > 2000 ? ' out' : ''}" type="button" data-s="${s}" ${s === 'XS' && p.price > 2000 ? 'aria-disabled="true" title="Sold out in every daydream"' : ''}>${s}</button>`).join('')}</div>
+          <div class="sizes" id="sizes">${SIZES.map(s => `<button class="sz${s === 'XS' && p.cost >= 3 ? ' out' : ''}" type="button" data-s="${s}" ${s === 'XS' && p.cost >= 3 ? 'aria-disabled="true" title="Sold out in every daydream"' : ''}>${s}</button>`).join('')}</div>
           <p class="fitnote">${esc(p.fit)}</p></div>
         <button class="add" id="add" type="button">Add to bag</button>
         <p class="hint" id="hint" aria-live="polite"></p>
@@ -448,12 +447,11 @@ function renderBag(){
   }
   $('lines').innerHTML = bag.map((l, i) => { const p = bySlug(l.slug); return `<div class="line">
     <img src="${src(p.images[0])}" alt="">
-    <div><div class="t"><span>${esc(p.name)}</span><span>${money(p.price * l.qty)}</span></div>
+    <div><div class="t"><span>${esc(p.name)}</span><span>${fmt(p.cost * l.qty)}</span></div>
       <div class="s">${esc(p.color)} · Size ${l.size}</div>
       <div><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="One less">−</button><span>${l.qty}</span><button type="button" data-i="${i}" data-d="1" aria-label="One more">+</button></span><button class="rm" type="button" data-rm="${i}">Remove</button></div></div></div>`; }).join('');
   const due = complimentsDue();
-  $('df').innerHTML = `<div class="row"><span>Subtotal</span><span>${money(bagTotal())}</span></div>
-    <div class="row"><span>Shipping</span><span>Free, to anywhere</span></div>
+  $('df').innerHTML = `<div class="row"><span>Shipping</span><span>Free, to anywhere</span></div>
     <div class="row tot"><span>You pay</span><span>${due} compliment${due > 1 ? 's' : ''}</span></div>
     <button class="cta" type="button" id="tocheck">Checkout</button>
     <p class="small">No card needed. This is a pretend store and nothing is charged.</p>`;
@@ -470,11 +468,10 @@ const ck = { name:'', dest:'Abundance Island', picked:[] };
 function steps(n){ $('steps').querySelectorAll('span').forEach(s => { const k = +s.dataset.s; s.className = k === n ? 'on' : k < n ? 'done' : ''; }); }
 function summaryHTML(){
   return `<aside class="sum"><h3>Your order</h3>${bag.map(l => { const p = bySlug(l.slug); return `<div class="line"><img src="${src(p.images[0])}" alt="">
-    <div><div class="t"><span>${esc(p.name)}${l.qty > 1 ? ' × ' + l.qty : ''}</span><span>${money(p.price * l.qty)}</span></div><div class="s">Size ${l.size}</div></div></div>`; }).join('')}
-    <div class="row" style="margin-top:14px"><span>Subtotal</span><span>${money(bagTotal())}</span></div>
-    <div class="row"><span>Shipping</span><span>Free</span></div>
+    <div><div class="t"><span>${esc(p.name)}${l.qty > 1 ? ' × ' + l.qty : ''}</span><span>${fmt(p.cost * l.qty)}</span></div><div class="s">Size ${l.size}</div></div></div>`; }).join('')}
+    <div class="row" style="margin-top:14px"><span>Shipping</span><span>Free, to anywhere</span></div>
     <div class="row tot"><span>Total</span><span>${complimentsDue()} compliment${complimentsDue() > 1 ? 's' : ''}</span></div>
-    <p class="note">Exchange rate: 1 compliment = ${money(PER_COMPLIMENT)}. No cards, no money, no real shipping. Just good energy.</p></aside>`;
+    <p class="note">Every piece is priced in abundance. No cards, no money, no real shipping. Just good energy.</p></aside>`;
 }
 function openCheckout(){ if (!bag.length) return; ck.picked = []; $('co').classList.add('open'); document.body.style.overflow = 'hidden'; stepDelivery(); }
 function closeCheckout(){ $('co').classList.remove('open'); document.body.style.overflow = ''; }
@@ -497,7 +494,7 @@ function stepPay(){
   const all = [...new Set([...COMPLIMENTS, ...ck.picked])];
   $('cobody').innerHTML = `<div class="cob"><div class="pane">
     <h2>Pay in compliments</h2><p class="sub">We don’t take cards. Choose ${due} compliment${due > 1 ? 's' : ''} to send our way, or write your own.</p>
-    <div class="rate"><span class="big">${due} compliment${due > 1 ? 's' : ''}</span><small>for ${money(bagTotal())} of imagined fashion</small></div>
+    <div class="rate"><span class="big">${due} compliment${due > 1 ? 's' : ''}</span><small>for a bag full of abundance</small></div>
     <div class="comps" id="comps">${all.map(c => `<button class="comp${ck.picked.includes(c) ? ' on' : ''}" type="button">${esc(c)}</button>`).join('')}</div>
     <div class="own"><input id="ownc" maxlength="90" placeholder="Write your own compliment" autocomplete="off"><button type="button" id="addc">Add</button></div>
     <div class="prog"><i id="progi"></i></div><p class="progt" id="progt"></p>
