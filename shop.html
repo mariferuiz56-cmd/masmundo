@@ -445,6 +445,22 @@ const PRODUCTS = [
     details:['Imagined body of layered hands of unripe green plantains','Two rounded halves around an open center','Coiled natural rope-wrapped top handle','Fresh banana leaf tucked at the top','Oversized, structured silhouette'],
     fit:'One size, extra large. Hold by the handle and let it swing.',
     care:'Keep away from ripening. Fry the leftovers.' },
+  { slug:'espina-pump', name:'The Espina Pump', cat:'Shoes', cost:3,
+    color:'Cobalt Mirror / Chrome', swatches:['#1F7BC4','#C9CCCF'],
+    sizes:['36','37','38','39','40','41'],
+    images:['espina-pump-side','espina-pump-pair','espina-pump-back','espina-pump-detail','espina-pump-lifestyle'],
+    desc:'A pointed stiletto pump inspired by the Mexican desert and the spines of its cacti. Mirror-polished cobalt leather is ruched and twisted around the heel until it curls into a peak, and a burst of long chrome espinas radiates from the back, so every step leaves a shadow like a desert plant at noon.',
+    details:['Imagined mirror-finish cobalt calf leather','Sculptural ruched heel counter that rises into a curled peak','Burst of polished chrome spines radiating from the heel','Mustard-yellow leather lining, cobalt sole','Pointed toe, 110 mm chrome stiletto'],
+    fit:'True to size. EU sizing. Narrow through the toe, so go half a size up if in doubt.',
+    care:'Polish with a soft cloth. Keep a respectful distance on crowded dance floors.' },
+  { slug:'serpiente-sandal', name:'The Serpiente Sandal', cat:'Shoes', cost:3,
+    color:'Molten Gold / Chartreuse Satin', swatches:['#D4A13A','#A8A82A'],
+    sizes:['36','37','38','39','40','41'],
+    images:['serpiente-sandal-side','serpiente-sandal-pair','serpiente-sandal-back','serpiente-sandal-detail','serpiente-sandal-lifestyle'],
+    desc:'A stiletto sandal inspired by the Mexican desert, where the serpents sun themselves on warm stone. A hand-sculpted gold snake with emerald eyes coils across the toes, around the heel and up the ankle, finishing on a chartreuse satin platform and a heel carved with scales.',
+    details:['Imagined hand-sculpted serpent in molten-finish gold','Faceted emerald-green eyes','Coils across the toes and spirals up the ankle','Chartreuse satin footbed and slim platform','Gold stiletto heel carved with snake scales'],
+    fit:'True to size. EU sizing. The coil opens gently to fit every ankle.',
+    care:'Let it bask in the sun. Do not startle.' },
   { slug:'harvest-bag', name:'The Harvest Bag', cat:'Bags', cost:2,
     color:'Heliconia / Gold Leaf', swatches:['#E5432A','#D4A93C','#7FA544'],
     sizes:['One size'],
@@ -523,7 +539,7 @@ function renderProduct(p){
         <div class="opt"><div class="lab">Color <span>${esc(p.color)}</span></div>
           <div class="colors">${p.swatches.slice(0,1).map(c => `<i class="dot" style="background:${c}" title="${esc(p.color)}"></i>`).join('')}</div></div>
         <div class="opt"><div class="lab">Size <span id="szlab">Select a size</span></div>
-          <div class="sizes${one ? ' one' : ''}" id="sizes">${sizes.map(s => `<button class="sz${out(s) ? ' out' : ''}" type="button" data-s="${s}" ${out(s) ? 'aria-disabled="true" title="Sold out in every daydream"' : ''}>${s}</button>`).join('')}</div>
+          <div class="sizes${one ? ' one' : ''}" id="sizes" style="grid-template-columns:repeat(${one ? 1 : Math.min(sizes.length, 6)},1fr)${one ? ';max-width:180px' : ''}">${sizes.map(s => `<button class="sz${out(s) ? ' out' : ''}" type="button" data-s="${s}" ${out(s) ? 'aria-disabled="true" title="Sold out in every daydream"' : ''}>${s}</button>`).join('')}</div>
           <p class="fitnote">${esc(p.fit)}</p></div>
         <button class="add" id="add" type="button">Add to bag</button>
         <p class="hint" id="hint" aria-live="polite"></p>
