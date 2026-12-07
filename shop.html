@@ -65,7 +65,7 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
   .banner .scribble{font-family:var(--hand);color:var(--lime);font-size:clamp(17px,1.8vw,24px);transform:rotate(-3deg);margin:12px 0 0}
   .hero{padding:26px 0 18px;border-bottom:1px solid var(--line)}
   .hero p.lede{margin:0 auto;max-width:620px;color:var(--soft);font-size:15px;text-align:center}
-  .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 22px;flex-wrap:wrap}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0 22px;flex-wrap:wrap}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s}
   .chip:hover{border-color:var(--ink)}
@@ -495,7 +495,6 @@ function renderList(){
       <img onload="queue()" src="${IMG}banner-abundance.webp" srcset="${IMG}banner-abundance-sm.webp 1200w, ${IMG}banner-abundance.webp 2400w" sizes="100vw" alt="Four models in the Abundance Collection standing among cacti in the desert at golden hour">
       <figcaption class="cap"><p class="eyebrow">Concept store · Collection 01</p><h1>The Abundance Collection</h1><p class="scribble">nothing here is real ♥</p></figcaption></figure>
     <div class="wrap">
-    <section class="hero"><p class="lede">Pieces from the masmundo world, imagined by Marifer Ruiz. Browse, choose your size and check out. The only currency we accept is compliments.</p></section>
     <div class="bar"><div class="chips">${CATS.map(c => `<button class="chip${c === filter ? ' on' : ''}" data-c="${esc(c)}" type="button">${esc(c)}</button>`).join('')}</div>
       <span class="count">${list.length} ${list.length === 1 ? 'piece' : 'pieces'}</span></div>
     <div class="grid">${list.map(cardHTML).join('')}</div></div>`;
