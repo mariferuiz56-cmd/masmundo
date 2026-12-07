@@ -458,7 +458,8 @@ function renderProduct(p){
   const others = PRODUCTS.filter(o => o.slug !== p.slug).slice(0, 4);
   const solo = p.images.length === 1;
   const sizes = p.sizes || SIZES, one = sizes.length === 1;
-  const out = s => !one && s === 'XS' && p.cost >= 3;
+  const soldOut = one ? null : sizes[[...p.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 13) % sizes.length];
+  const out = s => s === soldOut;
   $('view').innerHTML = `<div class="wrap">
     <nav class="crumbs"><a href="#/">Shop</a> / <a href="#/" data-cat="${esc(p.cat)}">${esc(p.cat)}</a> / ${esc(p.name)}</nav>
     <div class="pdp">
