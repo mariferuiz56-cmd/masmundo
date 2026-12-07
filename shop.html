@@ -54,8 +54,10 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
   .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
 
   /* ---------- listing ---------- */
-  .banner{position:relative;margin:0;background:#1d2a3a;overflow:hidden}
-  .banner img{display:block;width:100%;height:clamp(360px,46vw,760px);object-fit:cover;object-position:50% 25%}
+  .banner{position:relative;margin:0;background:#1d2a3a;overflow:hidden;height:min(clamp(360px,46vw,760px),calc(100svh - 96px))}
+  .banner img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;will-change:transform}
+  .banner .cap{will-change:transform,opacity}
+  body.on-list .brand{visibility:hidden}
   .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 38%);pointer-events:none}
   .banner .cap{position:absolute;left:0;right:0;top:clamp(22px,4vw,56px);text-align:center;color:#fff;z-index:2;padding:0 16px}
   .banner .eyebrow{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin:0 0 12px;opacity:.92}
@@ -265,7 +267,8 @@ if(!off){var s=document.createElement('script');s.defer=true;s.src='/_vercel/ins
     .done-wrap{grid-template-columns:1fr}
     .pola{max-width:340px;margin:0 auto}
     .card .quick{display:none}
-    .banner img{height:auto;aspect-ratio:4/3;object-position:50% 70%}
+    .banner{height:auto}
+    .banner img{position:static;transform:none!important}
     .banner h1{font-size:30px}
   }
   @media (max-width:560px){
@@ -489,7 +492,7 @@ function renderList(){
   document.title = 'The Abundance Collection | masmundo';
   const list = PRODUCTS.filter(p => filter === 'All' || p.cat === filter);
   $('view').innerHTML = `<figure class="banner">
-      <img src="${IMG}banner-abundance.webp" srcset="${IMG}banner-abundance-sm.webp 1200w, ${IMG}banner-abundance.webp 2400w" sizes="100vw" alt="Four models in the Abundance Collection standing among cacti in the desert at golden hour">
+      <img onload="queue()" src="${IMG}banner-abundance.webp" srcset="${IMG}banner-abundance-sm.webp 1200w, ${IMG}banner-abundance.webp 2400w" sizes="100vw" alt="Four models in the Abundance Collection standing among cacti in the desert at golden hour">
       <figcaption class="cap"><p class="eyebrow">Concept store · Collection 01</p><h1>The Abundance Collection</h1><p class="scribble">nothing here is real ♥</p></figcaption></figure>
     <div class="wrap">
     <section class="hero"><p class="lede">Pieces from the masmundo world, imagined by Marifer Ruiz. Browse, choose your size and check out. The only currency we accept is compliments.</p></section>
@@ -682,9 +685,30 @@ function route(){
   const m = location.hash.match(/^#\/p\/([\w-]+)/);
   const p = m && bySlug(m[1]);
   p ? renderProduct(p) : renderList();
+  document.body.classList.toggle('on-list', !p);
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
+
+/* ---------- banner parallax: the photo slides up as you scroll, so the shoes come into view ---------- */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let ticking = false;
+function parallax(){
+  ticking = false;
+  const box = document.querySelector('.banner'); if (!box) return;
+  const img = box.querySelector('img'), cap = box.querySelector('.cap');
+  const extra = img.offsetHeight - box.offsetHeight;
+  if (extra <= 0 || calm.matches){ img.style.transform = ''; if (cap){ cap.style.transform = ''; cap.style.opacity = ''; } return; }
+  const top = box.getBoundingClientRect().top + scrollY;
+  const p = Math.min(1, Math.max(0, (scrollY - top + 96) / (box.offsetHeight * .55)));
+  img.style.transform = `translate3d(0,${-extra * p}px,0)`;
+  if (cap){ cap.style.transform = `translate3d(0,${p * 40}px,0)`; cap.style.opacity = String(1 - p * .9); }
+}
+const queue = () => { if (!ticking){ ticking = true; requestAnimationFrame(parallax); } };
+addEventListener('scroll', queue, { passive:true });
+addEventListener('resize', queue);
+addEventListener('load', queue);
+addEventListener('hashchange', () => setTimeout(queue, 0));
 addEventListener('keydown', e => { if (e.key === 'Escape'){ $('lb').classList.remove('open'); closeBag(); } });
 $('bagn').textContent = bagCount();
 route();
